@@ -54,6 +54,7 @@ import androidx.preference.PreferenceFragmentCompat.OnPreferenceStartScreenCallb
 import androidx.preference.PreferenceGroup;
 import androidx.preference.PreferenceGroup.PreferencePositionCallback;
 import androidx.preference.PreferenceScreen;
+import androidx.preference.SwitchPreferenceCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.launcher3.BuildConfig;
@@ -87,6 +88,9 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
     private static final String NOTIFICATION_DOTS_PREFERENCE_KEY = "pref_icon_badging";
 
     private static final String SHOW_HOTSEAT_QSB_KEY = "pref_show_hotseat_qsb";
+
+    private static final String SMARTSPACE_BACKGROUND_KEY = "pref_smartspace_background";
+    private static final String SMARTSPACE_BACKGROUND_SETTING = "smartspace_settings_background";
 
     public static final String EXTRA_FRAGMENT_ARGS = ":settings:fragment_args";
 
@@ -261,6 +265,21 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
                 }
             }
 
+            SwitchPreferenceCompat smartspace =
+                    findPreference(LauncherPrefs.SMARTSPACE_ENABLED.getSharedPrefKey());
+            Preference smartspaceBackground = findPreference(SMARTSPACE_BACKGROUND_KEY);
+            if (smartspace != null && smartspaceBackground != null) {
+                smartspaceBackground.setVisible(smartspace.isChecked());
+                smartspace.setOnPreferenceChangeListener((pref, newValue) -> {
+                    smartspaceBackground.setVisible((boolean) newValue);
+                    return true;
+                });
+                smartspaceBackground.setOnPreferenceChangeListener((pref, newValue) ->
+                        Settings.Secure.putIntForUser(getContext().getContentResolver(),
+                                SMARTSPACE_BACKGROUND_SETTING, (boolean) newValue ? 1 : 0,
+                                UserHandle.USER_CURRENT));
+            }
+
             // If the target preference is not in the current preference screen, find the parent
             // preference screen that contains the target preference and set it as the preference
             // screen.
@@ -388,6 +407,13 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
         @Override
         public void onResume() {
             super.onResume();
+
+            SwitchPreferenceCompat smartspaceBackground = findPreference(SMARTSPACE_BACKGROUND_KEY);
+            if (smartspaceBackground != null) {
+                smartspaceBackground.setChecked(Settings.Secure.getIntForUser(
+                        getContext().getContentResolver(), SMARTSPACE_BACKGROUND_SETTING, 0,
+                        UserHandle.USER_CURRENT) == 1);
+            }
 
             if (isAdded() && !mPreferenceHighlighted) {
                 PreferenceHighlighter highlighter = createHighlighter();

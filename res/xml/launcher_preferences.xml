@@ -58,6 +58,12 @@
             android:persistent="true" />
 
         <SwitchPreferenceCompat
+            android:key="pref_smartspace_background"
+            android:title="@string/pref_smartspace_background_title"
+            android:summary="@string/pref_smartspace_background_summary"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
             android:key="pref_show_hotseat_qsb"
             android:title="@string/pref_show_hotseat_qsb_title"
             android:summary="@string/pref_show_hotseat_qsb_summary"
