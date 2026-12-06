@@ -23,20 +23,41 @@
         launcher:numColumns="2"
         launcher:numFolderRows="2"
         launcher:numFolderColumns="2"
+        launcher:numFolderRowsLandscape="3"
+        launcher:numFolderColumnsLandscape="3"
         launcher:numHotseatIcons="2"
+        launcher:numAllAppsColumns="4"
+        launcher:numExtendedAllAppsColumns="6"
+        launcher:numAllAppsRowsForCellHeightCalculation="4"
         launcher:dbFile="launcher_2_by_2.db"
         launcher:defaultLayoutId="@xml/default_workspace_2x2"
+        launcher:folderStyle="@style/Folder2x2Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_2x2"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_2x2"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps_2x2"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_2x2"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_2x2"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_2x2"
+        launcher:allAppsCellSpecsId="@xml/spec_handheld_all_apps_cell_2x2"
         launcher:deviceCategory="phone" >
 
         <display-option
             launcher:name="Pixel 2021"
             launcher:minWidthDps="367"
             launcher:minHeightDps="838"
+            launcher:minCellHeight="221"
+            launcher:minCellWidth="176"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:hotseatQsbSpace="36"
             launcher:iconImageSize="157"
+            launcher:iconSizeLandscape="113"
             launcher:iconTextSize="24"
-            launcher:iconTextSizeLandscape="12"
             launcher:allAppsBorderSpace="16"
-            launcher:allAppsCellHeight="104" />
+            launcher:allAppsCellHeight="104"
+            launcher:allAppsIconSize="66"
+            launcher:allAppsIconTextSize="14" />
 
     </grid-option>
 
@@ -45,18 +66,78 @@
         launcher:numRows="3"
         launcher:numColumns="3"
         launcher:numFolderRows="2"
-        launcher:numFolderColumns="3"
+        launcher:numFolderColumns="2"
+        launcher:numFolderRowsLandscape="3"
+        launcher:numFolderColumnsLandscape="3"
         launcher:numHotseatIcons="3"
+        launcher:numAllAppsColumns="4"
+        launcher:numExtendedAllAppsColumns="6"
+        launcher:numAllAppsRowsForCellHeightCalculation="4"
         launcher:dbFile="launcher_3_by_3.db"
         launcher:defaultLayoutId="@xml/default_workspace_3x3"
+        launcher:folderStyle="@style/Folder3x3Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_3_col"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_3_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps_col"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_3x3"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_3x3"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_3x3"
+        launcher:allAppsCellSpecsId="@xml/spec_handheld_all_apps_cell_3x3"
         launcher:deviceCategory="phone" >
 
         <display-option
             launcher:name="Pixel 2021"
             launcher:minWidthDps="367"
+            launcher:minHeightDps="838"
+            launcher:minCellHeight="165"
+            launcher:minCellWidth="112"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:hotseatQsbSpace="36"
             launcher:iconImageSize="89"
             launcher:iconTextSize="16"
-            launcher:iconTextSizeLandscape="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:allAppsIconSize="66"
+            launcher:allAppsIconTextSize="14" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:name="4_by_5"
+        launcher:numRows="5"
+        launcher:numColumns="4"
+        launcher:numFolderRows="3"
+        launcher:numFolderColumns="3"
+        launcher:numHotseatIcons="4"
+        launcher:numExtendedHotseatIcons="6"
+        launcher:numAllAppsColumns="4"
+        launcher:numExtendedAllAppsColumns="6"
+        launcher:dbFile="launcher_4_by_5.db"
+        launcher:defaultLayoutId="@xml/default_workspace_4x5"
+        launcher:folderStyle="@style/Folder_4_Col_Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_4_col"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_4_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_4_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_4_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_4_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
+        launcher:deviceCategory="phone" >
+
+        <display-option
+            launcher:name="Pixel 2021"
+            launcher:minWidthDps="367"
+            launcher:minHeightDps="838"
+            launcher:minCellHeight="104"
+            launcher:minCellWidth="80"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:iconImageSize="66"
+            launcher:iconSizeLandscape="54"
+            launcher:iconTextSize="14"
             launcher:allAppsBorderSpace="16"
             launcher:allAppsCellHeight="104" />
 
@@ -73,7 +154,7 @@
         launcher:dbFile="launcher_4_by_5.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
         launcher:defaultLayoutId="@xml/default_workspace_4x5"
-        launcher:deviceCategory="phone|multi_display" >
+        launcher:deviceCategory="multi_display" >
 
         <display-option
             launcher:name="Pixel 2021"
@@ -96,12 +177,54 @@
         launcher:numColumns="5"
         launcher:numFolderRows="4"
         launcher:numFolderColumns="4"
+        launcher:numFolderRowsLandscape="3"
+        launcher:numFolderColumnsLandscape="3"
+        launcher:numHotseatIcons="5"
+        launcher:numExtendedHotseatIcons="6"
+        launcher:numAllAppsColumns="5"
+        launcher:numExtendedAllAppsColumns="7"
+        launcher:dbFile="launcher.db"
+        launcher:defaultLayoutId="@xml/default_workspace_5x5"
+        launcher:folderStyle="@style/Folder_5_Col_Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_5_col"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
+        launcher:deviceCategory="phone" >
+
+        <display-option
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:minCellHeight="108"
+            launcher:minCellWidth="61"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:name="5_by_5"
+        launcher:numRows="5"
+        launcher:numColumns="5"
+        launcher:numFolderRows="4"
+        launcher:numFolderColumns="4"
         launcher:numHotseatIcons="5"
         launcher:numExtendedHotseatIcons="6"
         launcher:dbFile="launcher.db"
         launcher:inlineNavButtonsEndSpacing="@dimen/taskbar_button_margin_split"
         launcher:defaultLayoutId="@xml/default_workspace_5x5"
-        launcher:deviceCategory="phone|multi_display" >
+        launcher:deviceCategory="multi_display" >
 
         <display-option
             launcher:name="Pixel 2020"
@@ -161,10 +284,51 @@
         launcher:numColumns="5"
         launcher:numFolderRows="5"
         launcher:numFolderColumns="4"
+        launcher:numFolderRowsLandscape="3"
+        launcher:numFolderColumnsLandscape="3"
+        launcher:numHotseatIcons="5"
+        launcher:numAllAppsColumns="5"
+        launcher:numExtendedAllAppsColumns="7"
+        launcher:dbFile="launcher_5_by_6.db"
+        launcher:defaultLayoutId="@xml/default_workspace_5x6"
+        launcher:folderStyle="@style/Folder_5_Col_Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_5_col"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
+        launcher:deviceCategory="phone" >
+
+        <display-option
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:minCellHeight="108"
+            launcher:minCellWidth="61"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:name="5_by_6"
+        launcher:numRows="6"
+        launcher:numColumns="5"
+        launcher:numFolderRows="5"
+        launcher:numFolderColumns="4"
         launcher:numHotseatIcons="5"
         launcher:dbFile="launcher_5_by_6.db"
         launcher:defaultLayoutId="@xml/default_workspace_5x6"
-        launcher:deviceCategory="phone|multi_display" >
+        launcher:deviceCategory="multi_display" >
 
         <display-option
             launcher:name="Pixel 2020"
@@ -188,10 +352,51 @@
         launcher:numColumns="5"
         launcher:numFolderRows="6"
         launcher:numFolderColumns="4"
+        launcher:numFolderRowsLandscape="3"
+        launcher:numFolderColumnsLandscape="3"
+        launcher:numHotseatIcons="5"
+        launcher:numAllAppsColumns="5"
+        launcher:numExtendedAllAppsColumns="7"
+        launcher:dbFile="launcher_5_by_7.db"
+        launcher:defaultLayoutId="@xml/default_workspace_5x7"
+        launcher:folderStyle="@style/Folder_5_Col_Style"
+        launcher:isScalable="true"
+        launcher:devicePaddingId="@xml/paddings_5_col"
+        launcher:workspaceSpecsId="@xml/spec_handheld_workspace_5_col"
+        launcher:allAppsSpecsId="@xml/spec_handheld_all_apps"
+        launcher:folderSpecsId="@xml/spec_handheld_folder_5_col"
+        launcher:hotseatSpecsId="@xml/spec_handheld_hotseat_5_col"
+        launcher:workspaceCellSpecsId="@xml/spec_handheld_workspace_cell_5_col"
+        launcher:allAppsCellSpecsId="@xml/spec_all_apps_cell_match_workspace"
+        launcher:deviceCategory="phone" >
+
+        <display-option
+            launcher:name="Pixel 2020"
+            launcher:minWidthDps="387"
+            launcher:minHeightDps="750"
+            launcher:minCellHeight="108"
+            launcher:minCellWidth="61"
+            launcher:borderSpace="16"
+            launcher:horizontalMargin="22"
+            launcher:iconImageSize="57"
+            launcher:iconSizeLandscape="59"
+            launcher:iconTextSize="12"
+            launcher:allAppsBorderSpace="16"
+            launcher:allAppsCellHeight="104"
+            launcher:canBeDefault="true" />
+
+    </grid-option>
+
+    <grid-option
+        launcher:name="5_by_7"
+        launcher:numRows="7"
+        launcher:numColumns="5"
+        launcher:numFolderRows="6"
+        launcher:numFolderColumns="4"
         launcher:numHotseatIcons="5"
         launcher:dbFile="launcher_5_by_7.db"
         launcher:defaultLayoutId="@xml/default_workspace_5x7"
-        launcher:deviceCategory="phone|multi_display" >
+        launcher:deviceCategory="multi_display" >
 
         <display-option
             launcher:name="Pixel 2020"
