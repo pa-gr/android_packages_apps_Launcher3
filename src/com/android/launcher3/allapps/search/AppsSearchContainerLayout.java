@@ -106,14 +106,12 @@ public class AppsSearchContainerLayout extends ExtendedEditText
         int rowWidth = myRequestedWidth - mAppsView.getActiveRecyclerView().getPaddingLeft()
                 - mAppsView.getActiveRecyclerView().getPaddingRight();
 
-        int cellWidth = DeviceProfile.calculateCellWidth(rowWidth,
-                dp.getWorkspaceProfile().getCellLayoutBorderSpacePx().x,
-                dp.getHotseatProfile().getNumShownIcons());
+        int cellWidth = rowWidth / dp.getAllAppsProfile().getNumShownAllAppsColumns();
         int iconVisibleSize =
-                Math.round(ICON_VISIBLE_AREA_FACTOR * dp.getWorkspaceProfile().getIconSizePx());
+                Math.round(ICON_VISIBLE_AREA_FACTOR * dp.getAllAppsProfile().getIconSizePx());
         int iconPadding = cellWidth - iconVisibleSize;
 
-        int myWidth = rowWidth - iconPadding + getPaddingLeft() + getPaddingRight();
+        int myWidth = rowWidth - iconPadding;
         super.onMeasure(makeMeasureSpec(myWidth, EXACTLY), heightMeasureSpec);
     }
 
