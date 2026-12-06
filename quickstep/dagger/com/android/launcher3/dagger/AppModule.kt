@@ -19,6 +19,7 @@ package com.android.launcher3.dagger
 import com.android.launcher3.MainProcessInitializer
 import com.android.launcher3.model.ModelDelegate
 import com.android.launcher3.model.QuickstepModelDelegate
+import com.android.launcher3.smartspace.SmartspaceModule
 import com.android.launcher3.util.BaseDefaultsValueProvider
 import com.android.launcher3.util.DefaultsValueProvider
 import com.android.quickstep.QuickstepProcessInitializer
@@ -29,7 +30,7 @@ import dagger.Module
  * Module containing bindings for the final derivative app, an implementation of this module should
  * be included in the final app code.
  */
-@Module
+@Module(includes = [SmartspaceModule::class])
 abstract class AppModule {
 
     @Binds abstract fun bindModelDelegate(impl: QuickstepModelDelegate): ModelDelegate

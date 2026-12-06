@@ -364,6 +364,10 @@ constructor(@ApplicationContext private val encryptedContext: Context) {
 
         @JvmField val SHOW_HOTSEAT_QSB = backedUpItem("pref_show_hotseat_qsb", false)
 
+        @JvmField val SMARTSPACE_ENABLED = backedUpItem("pref_smartspace", true)
+
+        @JvmField val SMARTSPACE_PLACED = nonRestorableItem("pref_smartspace_placed", false)
+
         @JvmStatic
         fun isHotseatQsbEnabled(context: Context): Boolean {
             if (!Flags.enableQsbOnHotseat()) {

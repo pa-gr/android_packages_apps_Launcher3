@@ -48,6 +48,14 @@
     <string name="recent_task_option_kill_app">Force close</string>
     <string name="recents_app_killed">App closed</string>
 
+    <!-- Smartspace -->
+    <string name="pref_smartspace_title">At a Glance</string>
+    <string name="pref_smartspace_summary">At the top of your home screen</string>
+    <string name="smartspace_dismiss">Dismiss</string>
+    <string name="smartspace_settings">Settings</string>
+    <string name="smartspace_explain_card">About this content</string>
+    <string name="smartspace_feedback">Feedback</string>
+
     <!-- Search bar -->
     <string name="pref_show_hotseat_qsb_title">Show search bar</string>
     <string name="pref_show_hotseat_qsb_summary">At the bottom of your home screen</string>
