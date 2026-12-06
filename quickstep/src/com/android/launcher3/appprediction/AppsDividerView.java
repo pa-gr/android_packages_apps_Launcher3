@@ -38,6 +38,7 @@ import com.android.launcher3.Utilities;
 import com.android.launcher3.allapps.FloatingHeaderRow;
 import com.android.launcher3.allapps.FloatingHeaderView;
 import com.android.launcher3.util.Themes;
+import com.android.launcher3.views.ActivityContext;
 
 /**
  * A view which shows a horizontal divider
@@ -196,7 +197,7 @@ public class AppsDividerView extends View implements FloatingHeaderRow {
     protected void onDraw(Canvas canvas) {
         if (mDividerType == DividerType.LINE) {
             int l = (getWidth() - mDividerSize[0]) / 2;
-            int t = getHeight() - (getPaddingBottom() / 2);
+            int t = getLineTop();
             int radius = mDividerSize[1];
             canvas.drawRoundRect(l, t, l + mDividerSize[0], t + mDividerSize[1], radius, radius,
                     mPaint);
@@ -208,6 +209,23 @@ public class AppsDividerView extends View implements FloatingHeaderRow {
             textLayout.draw(canvas);
             canvas.translate(-x, -y);
         }
+    }
+
+    private int getLineTop() {
+        for (FloatingHeaderRow row : mRows) {
+            if (row instanceof PredictionRowView predictionRow && predictionRow.shouldDraw()
+                    && predictionRow.getChildCount() > 0) {
+                View icon = predictionRow.getChildAt(0);
+                int predictedCenter = predictionRow.getTop() + icon.getTop()
+                        + icon.getHeight() / 2 - getTop();
+                int appCenter = getHeight() + ActivityContext.lookupContext(getContext())
+                        .getDeviceProfile().getAllAppsProfile().getCellHeightPx() / 2;
+                return Utilities.boundToRange(
+                        (predictedCenter + appCenter - mDividerSize[1]) / 2,
+                        0, getHeight() - mDividerSize[1]);
+            }
+        }
+        return getHeight() - (getPaddingBottom() / 2);
     }
 
     private Layout getAllAppsLabelLayout() {
