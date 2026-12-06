@@ -148,6 +148,8 @@ public class InvariantDeviceProfile {
     public int[] numFolderColumns;
     public float[] iconSize;
     public float[] iconTextSize;
+    public float iconSizeModifier = 1f;
+    public float fontSizeModifier = 1f;
     public int iconBitmapSize;
     public int fillResIconDpi;
     public @DeviceType int deviceType;
@@ -432,8 +434,8 @@ public class InvariantDeviceProfile {
 
         inlineNavButtonsEndSpacing = closestProfile.inlineNavButtonsEndSpacing;
 
-        float iconSizeModifier = Math.max(0.1f, mPrefs.get(ICON_SIZE) / 100f);
-        float fontSizeModifier = Math.max(0.1f, mPrefs.get(FONT_SIZE) / 100f);
+        iconSizeModifier = Math.max(0.1f, mPrefs.get(ICON_SIZE) / 100f);
+        fontSizeModifier = Math.max(0.1f, mPrefs.get(FONT_SIZE) / 100f);
 
         iconSize = new float[displayOption.iconSizes.length];
         for (int i = 0; i < iconSize.length; i++) {

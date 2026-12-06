@@ -61,6 +61,7 @@ import com.android.launcher3.model.data.ItemInfo;
 import com.android.launcher3.responsive.CalculatedCellSpec;
 import com.android.launcher3.responsive.CalculatedHotseatSpec;
 import com.android.launcher3.responsive.CalculatedResponsiveSpec;
+import com.android.launcher3.responsive.CellSpec;
 import com.android.launcher3.responsive.HotseatSpecsProvider;
 import com.android.launcher3.responsive.ResponsiveCellSpecsProvider;
 import com.android.launcher3.responsive.ResponsiveSpec.Companion.ResponsiveSpecType;
@@ -272,8 +273,8 @@ public class DeviceProfile {
 
             ResponsiveCellSpecsProvider workspaceCellSpecs = ResponsiveCellSpecsProvider.create(
                     new ResourceHelper(context, displayOptionSpec.workspaceCellSpecsId));
-            mResponsiveWorkspaceCellSpec = workspaceCellSpecs.getCalculatedSpec(
-                    responsiveAspectRatio, mDeviceProperties.getHeightPx());
+            mResponsiveWorkspaceCellSpec = scaleCellSpec(workspaceCellSpecs.getCalculatedSpec(
+                    responsiveAspectRatio, mDeviceProperties.getHeightPx()), false);
         }
 
         int qsbHeight = mIsHotseatQsbEnabled ? res.getDimensionPixelSize(R.dimen.qsb_widget_height) : 0;
@@ -356,10 +357,10 @@ public class DeviceProfile {
 
             ResponsiveCellSpecsProvider allAppsCellSpecs = ResponsiveCellSpecsProvider.create(
                     new ResourceHelper(context, displayOptionSpec.allAppsCellSpecsId));
-            mResponsiveAllAppsCellSpec = allAppsCellSpecs.getCalculatedSpec(
+            mResponsiveAllAppsCellSpec = scaleCellSpec(allAppsCellSpecs.getCalculatedSpec(
                     responsiveAspectRatio,
                     mResponsiveAllAppsHeightSpec.getAvailableSpace(),
-                    mResponsiveWorkspaceCellSpec);
+                    mResponsiveWorkspaceCellSpec), true);
         }
 
         mWorkspaceProfile = WorkspaceProfile.Factory.createWorkspaceProfile(
@@ -930,6 +931,23 @@ public class DeviceProfile {
                     getHotseatBarBottomPadding());
         }
         return hotseatBarPadding;
+    }
+
+    private CalculatedCellSpec scaleCellSpec(CalculatedCellSpec cellSpec,
+            boolean skipMatchWorkspace) {
+        CellSpec spec = cellSpec.getSpec();
+        boolean scaleIcon = !skipMatchWorkspace || !spec.getIconSize().getMatchWorkspace();
+        boolean scaleText = !skipMatchWorkspace || !spec.getIconTextSize().getMatchWorkspace();
+        return new CalculatedCellSpec(
+                cellSpec.getAvailableSpace(),
+                spec,
+                scaleIcon ? Math.round(cellSpec.getIconSize() * inv.iconSizeModifier)
+                        : cellSpec.getIconSize(),
+                scaleText ? Math.round(cellSpec.getIconTextSize() * inv.fontSizeModifier)
+                        : cellSpec.getIconTextSize(),
+                cellSpec.getIconDrawablePadding(),
+                cellSpec.getIconTextMaxLineCount(),
+                cellSpec.getIconTextMaxLineCountMatchesWorkspace());
     }
 
     /** The margin between the edge of all apps and the edge of the first icon. */
